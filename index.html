@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Rocola Gato Montés</title>
-<link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Rocola (jukebox) de Gato Montés con forma de ataúd en un cementerio de noche. La persona elige una de ocho canciones, una mano de hueso trae el disco y las luces siguen la música. Tiene calidad MP3 o WAV, un post-it para dejar un comentario, enlace a Instagram y textos en español, inglés y francés.">
+<meta name="description" content="Elige una canción, dale play y dinos qué te pareció.">
+<meta property="og:title" content="Rocola Gato Montés"><meta property="og:description" content="Elige una canción, dale play y dinos qué te pareció."><meta property="og:image" content="https://rarocreativ0.github.io/rocola/thumb.jpg"><meta property="og:url" content="https://rarocreativ0.github.io/rocola/"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +157,7 @@ main{grid-template-columns:minmax(290px,1fr) auto minmax(290px,1fr);align-items:
 <script>
 {
 // Clave del servicio de formularios. Vacía = vista previa, no se envía nada.
-const CLAVE='';
+const CLAVE='434a7b63-632c-49ba-a34c-4c9a10a6733a';
 const S=[{"k": "arana", "n": "Araña", "w": false}, {"k": "atraco", "n": "Atraco", "w": false}, {"k": "estas-loco", "n": "Estás Loco", "w": false}, {"k": "fantasmas", "n": "Fantasmas", "w": false}, {"k": "felicidad", "n": "Felicidad", "w": true}, {"k": "renuncio", "n": "Renuncio", "w": true}, {"k": "sorbete", "n": "Sorbete de Limón", "w": false}, {"k": "sucia-primavera", "n": "Sucia Primavera", "w": false}];
 const T={"es": {"t": "Rocola Gato Montés", "h": "Esto es un bootleg", "c": "Son nuestras canciones, crudas y sin pulir. Las compartimos porque queremos saber qué piensas de nuestra música.", "go": "Aprieta una y dale.", "ig": "Síguenos en Instagram", "q": "¿Qué te pareció?", "n": "Tu nombre", "m": "Tu comentario", "e": "Tu correo, si quieres respuesta", "s": "Enviar", "idle": "Elige una canción", "load": "Cargando", "play": "Tocar", "pause": "Pausar", "seek": "Avanzar en la canción", "qual": "Calidad de audio", "nowav": "Esta canción está solo en MP3 por ahora.", "need": "Escribe tu comentario antes de enviar.", "sending": "Enviando", "ok": "Nos llegó. Gracias por escuchar.", "err": "No se pudo enviar. Prueba de nuevo en un rato.", "prev": "Vista previa: el buzón todavía no está conectado y tu mensaje no se envió.", "aerr": "No se pudo cargar la canción. Aprieta de nuevo.", "lang": "Idioma", "vr": "Volumen", "tr": "Tono", "side": "Lado"}, "en": {"t": "Gato Montés Jukebox", "h": "This is a bootleg", "c": "These are our songs, raw and unpolished. We’re sharing them because we want to know what you think of our music.", "go": "Pick one and hit it.", "ig": "Follow us on Instagram", "q": "What did you think?", "n": "Your name", "m": "Your comment", "e": "Your email, if you want a reply", "s": "Send", "idle": "Pick a song", "load": "Loading", "play": "Play", "pause": "Pause", "seek": "Seek through the song", "qual": "Audio quality", "nowav": "This song is MP3 only for now.", "need": "Write your comment before sending.", "sending": "Sending", "ok": "Got it. Thanks for listening.", "err": "It didn’t send. Try again in a bit.", "prev": "Preview: the mailbox isn’t connected yet, so your message was not sent.", "aerr": "The song didn’t load. Press it again.", "lang": "Language", "vr": "Volume", "tr": "Tone", "side": "Side"}, "fr": {"t": "Jukebox Gato Montés", "h": "Ceci est un bootleg", "c": "C’est nos tounes, brutes et pas polies. On les partage parce qu’on veut savoir ce que tu penses de notre musique.", "go": "Pèse sur une toune pis écoute.", "ig": "Suis-nous sur Instagram", "q": "T’en penses quoi?", "n": "Ton nom", "m": "Ton commentaire", "e": "Ton courriel, si tu veux une réponse", "s": "Envoyer", "idle": "Choisis une toune", "load": "Chargement", "play": "Jouer", "pause": "Pause", "seek": "Avancer dans la toune", "qual": "Qualité audio", "nowav": "Cette toune est juste en MP3 pour l’instant.", "need": "Écris ton commentaire avant d’envoyer.", "sending": "Envoi en cours", "ok": "Bien reçu. Merci d’avoir écouté.", "err": "Ça n’a pas marché. Réessaie dans un instant.", "prev": "Aperçu : la boîte n’est pas encore branchée, ton message n’a pas été envoyé.", "aerr": "La toune n’a pas chargé. Pèse encore.", "lang": "Langue", "vr": "Volume", "tr": "Tonalité", "side": "Face"}};
 const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion: reduce)');
@@ -173,7 +173,7 @@ function idioma(l){L=T[l]?l:'es';document.documentElement.lang=L==='fr'?'fr-CA':
  $('est').textContent=estForm?t(estForm):'';$('vol').setAttribute('aria-label',t('vr'));$('ton').setAttribute('aria-label',t('tr'));lado();pinta()}
 $('idi').onclick=e=>{const l=e.target.dataset.l;if(l){guarda('gm-idioma',l);idioma(l)}};
 const mm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
-const dur=()=>isFinite(au.duration)&&au.duration?au.duration:(act>=0&&luces?luces[S[act].k].d:0);
+let pct=0;const dur=()=>puesta&&isFinite(au.duration)&&au.duration?au.duration:(act>=0&&luces?luces[S[act].k].d:0);
 function pinta(){
  S.forEach((s,i)=>$('t'+i).setAttribute('aria-pressed',i===act));
  const son=estado==='suena';$('m').classList.toggle('son',son);
@@ -182,9 +182,9 @@ function pinta(){
  $('que').textContent=act<0?t('idle'):estado==='carga'?t('load')+' '+S[act].n:S[act].n;
  $('m').classList.toggle('wav',cal==='wav');$('qm').setAttribute('aria-pressed',cal==='mp3');$('qw').setAttribute('aria-pressed',cal==='wav');
  tiempo()}
-function tiempo(){const d=dur(),c=au.currentTime||0,p=d?Math.min(1,c/d):0;
+function tiempo(){const d=dur(),c=puesta&&au.currentTime||0,p=d?Math.min(1,c/d):0;
  if(!movida){$('avance').value=p*1000;$('avance').style.setProperty('--p',p*100+'%')}
- $('avance').disabled=act<0;$('avance').setAttribute('aria-valuetext',mm(c)+' / '+mm(d));$('tie').textContent=act<0?'':mm(c)+' / '+mm(d)}
+ $('avance').disabled=act<0;$('avance').setAttribute('aria-valuetext',mm(c)+' / '+mm(d));$('tie').textContent=act<0?'':estado==='carga'&&pct?pct+' %':mm(c)+' / '+mm(d)}
 let avT;function aviso(k){$('avi').textContent=t(k);$('avi').classList.add('on');clearTimeout(avT);avT=setTimeout(()=>$('avi').classList.remove('on'),4200)}
 // coreografía: la mano saca un disco y baja el otro
 const pos={disco:'none',mano:'none',brazo:'rotate(64deg)'};
@@ -210,33 +210,45 @@ async function cambia(i,mio){
  mueve('mano','translate(80%,-34%) rotate(9deg)',420);
  $('brazo').style.opacity=1;await mueve('brazo','rotate(0deg)',430,'cubic-bezier(.4,0,.3,1.2)');
  return vivo()}
-const ruta=i=>'audio/'+S[i].k+'.'+(cal==='wav'&&S[i].w?'wav':'mp3');
+// las canciones viajan cifradas: se bajan, se abren en memoria y no hay un MP3 suelto que guardar
+const esW=i=>cal==='wav'&&!!S[i].w,ruta=i=>'audio/'+i+(esW(i)?'w':'m')+'.gm',K_='yRD5Km1adjCM2kSfPKvnbw==';let puesta='',baja;const memo=new Map();
+let llave;const abre=()=>llave||=crypto.subtle.importKey('raw',Uint8Array.from(atob(K_),c=>c.charCodeAt(0)),'AES-CTR',false,['decrypt']);
+async function trae(i,prog){const r=ruta(i),tipo=esW(i)?'audio/wav':'audio/mpeg';if(memo.has(r))return memo.get(r);
+ baja?.abort();const a=baja=new AbortController(),q=await fetch(r,{signal:a.signal});if(!q.ok)throw Error(q.status);
+ const total=+q.headers.get('content-length'),l=q.body.getReader(),pz=[];let n=0;
+ for(;;){const {done,value}=await l.read();if(done)break;pz.push(value);n+=value.length;if(total&&prog)prog(Math.min(99,n/total*100|0))}
+ const u=new Uint8Array(await new Blob(pz).arrayBuffer());
+ const url=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-CTR',counter:u.subarray(0,16),length:64},await abre(),u.subarray(16))],{type:tipo}));
+ memo.set(r,url);for(const [k,v] of memo)if(memo.size>3&&k!==r&&k!==puesta){URL.revokeObjectURL(v);memo.delete(k)}
+ return url}
 const suelta=a=>{const p=a.play();return p?p.catch(()=>{}):Promise.resolve()};
 async function pon(i){
  const mio=++turno;act=i;
  if(cal==='wav'&&!S[i].w){cal='mp3';aviso('nowav')}
- au.pause();au.muted=true;au.src=ruta(i);suelta(au); // el toque de la persona desbloquea el audio
+ au.pause();au.muted=true;puesta='';pct=0;au.src='audio/mecanismo.mp3';suelta(au); // el toque de la persona desbloquea el audio
  me.currentTime=0;if(ctx)ctx.resume();if(!quieto.matches)suelta(me);
- estado='carga';pinta();
+ estado='carga';pinta();const r=ruta(i),viene=trae(i,p=>{if(mio===turno&&estado==='carga'){pct=p;tiempo()}}).catch(()=>'');
  if(!await cambia(i,mio))return;
  if(estado!=='carga')return;
- try{au.currentTime=0}catch{}au.muted=false;
+ const url=await viene;if(mio!==turno||estado!=='carga')return;
+ if(!url){turno++;estado='pausa';pinta();aviso('aerr');return}
+ au.pause();au.src=url;puesta=r;au.muted=false;
  try{await au.play();if(mio===turno&&estado==='carga'&&!au.paused){estado='suena';pinta();ms()}}catch(e){if(mio===turno&&e.name!=='AbortError'){estado='pausa';pinta();aviso('aerr')}}}
 S.forEach((s,i)=>$('t'+i).onclick=()=>i===act&&estado!=='nada'?alterna():pon(i));
 function alterna(){if(act<0)return;
  if(estado==='suena'||estado==='carga'){if(estado==='carga'){turno++;listo()}estado='pausa';au.pause();me.pause();au.muted=false;pinta()}
- else{au.muted=false;if(au.error||!au.src){pon(act);return}if(au.ended)au.currentTime=0;au.play().catch(()=>aviso('aerr'))}}
+ else{au.muted=false;if(au.error||!puesta){pon(act);return}if(au.ended)au.currentTime=0;au.play().catch(()=>aviso('aerr'))}}
 function listo(){etiqueta(act);mueve('disco','none',300);mueve('mano','translate(80%,-34%) rotate(9deg)',300);$('brazo').style.opacity=1;mueve('brazo','rotate(0deg)',300)}
 $('pp').onclick=alterna;
 au.addEventListener('playing',()=>{if(!au.muted&&act>=0){estado='suena';pinta();ms()}});
 au.addEventListener('pause',()=>{if(estado==='suena'){estado='pausa';pinta()}});
-au.addEventListener('ended',()=>{estado='pausa';pinta()});
-au.addEventListener('error',()=>{if(act>=0&&au.getAttribute('src')){turno++;listo();estado='pausa';pinta();aviso('aerr')}});
+au.addEventListener('ended',()=>{if(!puesta)return;estado='pausa';pinta()});
+au.addEventListener('error',()=>{if(act>=0&&puesta&&au.getAttribute('src')){turno++;listo();estado='pausa';pinta();aviso('aerr')}});
 au.addEventListener('timeupdate',()=>{if(!au.muted)tiempo()});
 $('avance').oninput=e=>{movida=true;const p=e.target.value/1000;e.target.style.setProperty('--p',p*100+'%');$('tie').textContent=mm(p*dur())+' / '+mm(dur())};
-$('avance').onchange=e=>{movida=false;if(dur())au.currentTime=e.target.value/1000*dur();tiempo()};
+$('avance').onchange=e=>{movida=false;if(puesta&&dur())au.currentTime=e.target.value/1000*dur();tiempo()};
 function calidad(q){if(q===cal)return;if(q==='wav'&&act>=0&&!S[act].w){aviso('nowav');return}
- cal=q;if(act>=0&&estado!=='carga'){const c=au.currentTime,s=estado==='suena';au.src=ruta(act);au.addEventListener('loadedmetadata',()=>{au.currentTime=c;if(s)au.play().catch(()=>{})},{once:true});au.load();if(s)estado='suena'}
+ cal=q;if(act>=0&&estado!=='carga'){if(puesta){const mio=turno,i=act,r=ruta(i);trae(i).then(u=>{if(mio!==turno||cal!==q)return;const c=au.currentTime,s=estado==='suena';au.addEventListener('loadedmetadata',()=>{au.currentTime=c;if(s)au.play().catch(()=>{})},{once:true});au.src=u;puesta=r;au.load();if(s)estado='suena'}).catch(e=>{if(e.name!=='AbortError'&&cal===q)aviso('aerr')})}}
  else if(act>=0){pon(act)}pinta()}
 $('qm').onclick=()=>calidad('mp3');$('qw').onclick=()=>calidad('wav');
 // perillas: volumen y tono. El filtro se arma recién cuando hace falta
